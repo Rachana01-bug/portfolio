@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Rachana M — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#ffffff;
+      --blue:#0288d1;   /* Sky Blue for text */
+      --light:#e1f5fe;  /* Light sky blue panels */
+      --dark:#01579b;   /* Darker blue for contrast */
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--blue);
+      display:flex;
+      min-height:100vh;
+    }
+    /* Sidebar */
+    aside{
+      width:220px;
+      background:var(--light);
+      padding:30px 20px;
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+      border-right:2px solid #b3e5fc;
+    }
+    .logo{
+      font-weight:700;
+      font-size:20px;
+      color:var(--blue);
+      text-align:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--dark);
+      padding:10px;
+      display:block;
+      border-radius:8px;
+      transition:0.3s;
+    }
+    nav a:hover{
+      background:var(--blue);
+      color:#fff;
+    }
+    main{
+      flex:1;
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      gap:50px;
+      overflow-y:auto;
+    }
+    /* Section hover effect */
+    section{
+      background:#fff;
+      border-radius:14px;
+      padding:28px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    section:hover{
+      transform:translateY(-6px);
+      box-shadow:0 8px 18px rgba(0,0,0,0.15);
+    }
+    h2{
+      color:var(--blue);
+      margin-bottom:16px;
+    }
+    .hero{
+      display:flex;
+      flex-wrap:wrap;
+      gap:30px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hero-content{flex:1;min-width:260px}
+    .hero h1{font-size:34px;margin-bottom:10px;color:var(--dark)}
+    .lead{margin-bottom:18px;color:var(--blue)}
+    .profile-pic{
+      width:160px;height:160px;
+      border-radius:50%;
+      border:4px solid #b3e5fc;
+      object-fit:cover;
+    }
+    .btn{
+      padding:8px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      display:inline-block;
+      font-size:14px;
+      transition:0.3s;
+    }
+    .btn.primary{background:var(--blue);color:#fff}
+    .btn.ghost{border:1px solid var(--blue);color:var(--blue)}
+    .btn.ghost:hover{background:var(--light)}
+    .projects-grid,.cert-grid,.skills-grid,.exp-grid{
+      display:grid;gap:20px;
+    }
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .project{
+      padding:16px;border-radius:12px;
+      background:var(--light);
+      text-align:center;transition:0.3s;
+      color:var(--dark);
+    }
+    h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+    .project img{width:50px;height:50px;margin-bottom:10px}
+    .project:hover{transform:translateY(-5px)}
+    .cert-grid,.exp-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    @media(min-width:900px){
+      .cert-grid{grid-template-columns:repeat(4,1fr);}
+      .skills-grid{grid-template-columns:repeat(4,1fr);}
+      .exp-grid{grid-template-columns:repeat(4,1fr);}
+    }
+    .cert-card,.exp-card{
+      background:var(--light);
+      padding:16px;
+      border-radius:12px;
+      text-align:center;
+      color:var(--dark);
+      transition:0.3s;
+    }
+    .cert-card:hover,.exp-card:hover{transform:translateY(-5px)}
+    .cert-card p.small-text{font-size:13px;color:var(--dark);margin:6px 0 0}
+    .cert-card .btn{
+      margin-top:8px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:13px;
+    }
+    .skills-grid{margin-top:20px;}
+    .skill-card{
+      background:var(--light);
+      padding:14px;
+      border-radius:12px;
+      text-align:center;
+      color:var(--dark);
+      box-shadow:0 3px 8px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+    .skill-card:hover{transform:translateY(-4px)}
+    .skill-card img{width:40px;height:40px;margin-bottom:10px}
+    .skill-card h3{margin-bottom:8px;color:var(--blue)}
+    .skill-card p{font-size:13px;color:var(--dark)}
+    #experience {
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+  }
+
+  /* Center the heading */
+  #experience h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+
+  /* Grid wrapper */
+  .exp-grid {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Experience Card */
+  .exp-card {
+    width: 100%;               /* full width */
+    max-width: 100%;           /* prevents shrinking */
+    height: 220px;             /* fixed height */
+    box-sizing: border-box;
+    padding: 20px;
+    background: #a9daf1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* centers text/buttons horizontally */
+    justify-content: center;   /* centers content vertically */
+    text-align: center;
+  }
+
+  .exp-card p {
+    margin: 5px 0;
+  }
+
+  .exp-card a.btn {
+    margin-top: 10px;
+    text-decoration: none;
+    background: #007bff;
+    color: #b3e5fc;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+
+  .exp-card a.btn:hover {
+    background: #0056b3;
+  }
+
+    footer{text-align:center;color:var(--dark);margin:20px 0}
+    
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside>
+    <div class="logo">☁ Rachana M</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero -->
+    <section id="about" class="hero">
+      <div class="hero-content">
+        <h1>Hello, I’m Rachana 👋</h1>
+        <p class="lead">MCA Student | Web Developer in Progress | Data Analytics Enthusiast</p>
+        <a href="#projects" class="btn primary">See My Work</a>
+        <a href="#contact" class="btn ghost">Contact Me</a>
+      </div>
+      <div>
+        <img src="IMG.jpg" alt="Profile" class="profile-pic"/>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project">
+          <img src="obj.jpg" alt="Object Detection"/>
+          <h3>Object Detection</h3>
+          <p>Real-time detection of objects using ML models.</p>
+        </div>
+        <div class="project">
+          <img src="expression.jpg" alt="Expression Feedback"/>
+          <h3>Expression-Based Feedback</h3>
+          <p>Analyzes micro-expressions to gather insights.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+      <h2>Certificates</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <p>AI</p>
+          <p class="small-text">Basics of Artificial Intelligence</p>
+          <a href="https://drive.google.com/drive/folders/1k1xbFAGc__yPzvbUuX46Rsftpfk9km84" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Python</p>
+          <p class="small-text">Core concepts and programming in Python</p>
+          <a href="https://drive.google.com/drive/folders/1vnUr-NjPNw2SxwHTuxxfbxq_Z8UYnoOG" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Data Analytics</p>
+          <p class="small-text">Data analysis and visualization skills</p>
+          <a href="https://drive.google.com/drive/folders/1JGk9KfNF3iw4vZdr8_9QbYti_p1CmfL9" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Swayam</p>
+          <p class="small-text">Completed online course with certification</p>
+          <a href="https://drive.google.com/drive/folders/1cDDpRRsU1XH0Vy95HhbeK6FIv4scw0a1" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Workshop</p>
+          <p class="small-text">Hands-on technical workshop experience</p>
+          <a href="https://drive.google.com/drive/folders/14PEhERCheKaZ3umx5ENGbrgW81ZzWKaq" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>SQL</p>
+          <p class="small-text">Database querying and management</p>
+          <a href="https://drive.google.com/file/d/1kcfobuzlcfle2QfvNP3tjYw3BZu1PJdt/view?usp=drivesdk" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Cyber Security</p>
+          <p class="small-text">Security principles and practices</p>
+          <a href="https://drive.google.com/drive/folders/1l5uVeEGd_S6_oFQZtUmCc4Kgmat_Gtux" class="btn primary">👁 View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <p>Cloud Computing</p>
+          <p class="small-text">Introduction to cloud platforms</p>
+          <a href="https://drive.google.com/drive/folders/19bNHc5PkzkEMaVee9wZfvjWHwDlKgyrj" class="btn primary">👁 View Certificate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <img src="html.jpg" alt="HTML"/>
+          <h3>HTML</h3>
+          <p>Builds structured and semantic web content.</p>
+        </div>
+        <div class="skill-card">
+          <img src="css.jpg" alt="CSS"/>
+          <h3>CSS</h3>
+          <p>Designs responsive and visually appealing layouts.</p>
+        </div>
+        <div class="skill-card">
+          <img src="js.jpg" alt="JavaScript"/>
+          <h3>JavaScript</h3>
+          <p>Adds interactivity and dynamic functionality.</p>
+        </div>
+        <div class="skill-card">
+          <img src="python.jpg" alt="Python"/>
+          <h3>Python</h3>
+          <p>Used for scripting, automation, and data tasks.</p>
+        </div>
+        <div class="skill-card">
+          <img src="c++.jpg" alt="C++"/>
+          <h3>C++</h3>
+          <p>Knowledge in object oriented programming</p>
+        </div>
+        <div class="skill-card">
+          <img src="c.jpg" alt="C"/>
+          <h3>C</h3>
+          <p>Strong Foundation in Programming Basics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <p>Data Analyst Intern(1 Month)</p>
+          <p class="small-text">Code Lab Systems,Mangalore</p>
+          <a href="https://drive.google.com/file/d/1J2FHGBTati2T5HWVOjdjjPiipsanyetL/view?usp=drivesdk" class="btn primary">👁 View Certificate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Section -->
+<section id="research">
+    <div class="center-title">
+      <h2>Research Paper</h2>
+      <p>Research papers and publications</p>
+    </div>
+    <div class="projects-grid">
+    <div class="project">
+        <h4>Identifying Artificial Nostalgia in Marketing context using NLP</h4>
+        <p>
+          This research explores how Natural Language Processing (NLP) techniques can detect and analyze artificially induced nostalgia in marketing content. By examining linguistic patterns and sentiment cues, the study highlights how brands evoke nostalgic feelings to influence consumer behavior. It demonstrates the role of AI in understanding persuasive marketing strategies.
+        </p>
+        <div class="badges">
+          <span class="badge">Research</span>
+          <span class="badge">Artificial Nostalgia</span>
+          <span class="badge">NLP</span>
+        </div>
+        <a class="btn primary" target="_blank">👁 View Paper</a>
+      </div>
+    </div>
+  </section>
+    
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>📧 rachanamshanubhog@gmail.com</p>
+      <p>☎ +91 6361934778</p>
+      <p>🔗 <a href="www.linkedin.com/in/rachana-m-44b8ba324" target="_blank" style="color:var(--blue)">www.linkedin.com/in/rachana-m-44b8ba324</a></p>
+    </section>
+
+    <footer>© 2025 Rachana M — Portfolio</footer>
+  </main>
+</body>
+</html>
